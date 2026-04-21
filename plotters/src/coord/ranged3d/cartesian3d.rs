@@ -1,6 +1,6 @@
 use super::{ProjectionMatrix, ProjectionMatrixBuilder};
-use crate::coord::ranged1d::Ranged;
 use crate::coord::CoordTranslate;
+use crate::coord::ranged1d::Ranged;
 use plotters_backend::BackendCoord;
 
 use std::ops::Range;

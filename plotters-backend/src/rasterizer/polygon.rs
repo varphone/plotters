@@ -178,61 +178,62 @@ pub fn fill_polygon<DB: DrawingBackend, S: BackendStyle>(
                 }
 
                 if let Some(a) = first.clone()
-                    && let Some(b) = second.clone() {
-                        if a.get_master_pos() == 0 && b.get_master_pos() != 0 {
-                            first = Some(b);
-                            second = None;
-                            continue;
-                        }
+                    && let Some(b) = second.clone()
+                {
+                    if a.get_master_pos() == 0 && b.get_master_pos() != 0 {
+                        first = Some(b);
+                        second = None;
+                        continue;
+                    }
 
-                        if a.get_master_pos() != 0 && b.get_master_pos() == 0 {
-                            first = Some(a);
-                            second = None;
-                            continue;
-                        }
+                    if a.get_master_pos() != 0 && b.get_master_pos() == 0 {
+                        first = Some(a);
+                        second = None;
+                        continue;
+                    }
 
-                        let from = a.get_slave_pos();
-                        let to = b.get_slave_pos();
+                    let from = a.get_slave_pos();
+                    let to = b.get_slave_pos();
 
-                        if a.get_master_pos() == 0 && b.get_master_pos() == 0 && to - from > 1.0 {
-                            first = None;
-                            second = None;
-                            continue;
-                        }
-
-                        if horizontal_sweep {
-                            check_result!(back.draw_line(
-                                (sweep_line, from.ceil() as i32),
-                                (sweep_line, to.floor() as i32),
-                                &style.color(),
-                            ));
-                            check_result!(back.draw_pixel(
-                                (sweep_line, from.floor() as i32),
-                                style.color().mix(from.ceil() - from),
-                            ));
-                            check_result!(back.draw_pixel(
-                                (sweep_line, to.ceil() as i32),
-                                style.color().mix(to - to.floor()),
-                            ));
-                        } else {
-                            check_result!(back.draw_line(
-                                (from.ceil() as i32, sweep_line),
-                                (to.floor() as i32, sweep_line),
-                                &style.color(),
-                            ));
-                            check_result!(back.draw_pixel(
-                                (from.floor() as i32, sweep_line),
-                                style.color().mix(from.ceil() - from),
-                            ));
-                            check_result!(back.draw_pixel(
-                                (to.ceil() as i32, sweep_line),
-                                style.color().mix(to.floor() - to),
-                            ));
-                        }
-
+                    if a.get_master_pos() == 0 && b.get_master_pos() == 0 && to - from > 1.0 {
                         first = None;
                         second = None;
+                        continue;
                     }
+
+                    if horizontal_sweep {
+                        check_result!(back.draw_line(
+                            (sweep_line, from.ceil() as i32),
+                            (sweep_line, to.floor() as i32),
+                            &style.color(),
+                        ));
+                        check_result!(back.draw_pixel(
+                            (sweep_line, from.floor() as i32),
+                            style.color().mix(from.ceil() - from),
+                        ));
+                        check_result!(back.draw_pixel(
+                            (sweep_line, to.ceil() as i32),
+                            style.color().mix(to - to.floor()),
+                        ));
+                    } else {
+                        check_result!(back.draw_line(
+                            (from.ceil() as i32, sweep_line),
+                            (to.floor() as i32, sweep_line),
+                            &style.color(),
+                        ));
+                        check_result!(back.draw_pixel(
+                            (from.floor() as i32, sweep_line),
+                            style.color().mix(from.ceil() - from),
+                        ));
+                        check_result!(back.draw_pixel(
+                            (to.ceil() as i32, sweep_line),
+                            style.color().mix(to.floor() - to),
+                        ));
+                    }
+
+                    first = None;
+                    second = None;
+                }
             }
         }
     }

@@ -2,7 +2,7 @@ use super::ChartContext;
 use crate::coord::CoordTranslate;
 use crate::drawing::DrawingAreaErrorKind;
 use crate::element::{DynElement, EmptyElement, IntoDynElement, MultiLineText, Rectangle};
-use crate::style::{IntoFont, IntoTextStyle, ShapeStyle, SizeDesc, TextStyle, TRANSPARENT};
+use crate::style::{IntoFont, IntoTextStyle, ShapeStyle, SizeDesc, TRANSPARENT, TextStyle};
 
 use plotters_backend::{BackendCoord, DrawingBackend, DrawingErrorKind};
 

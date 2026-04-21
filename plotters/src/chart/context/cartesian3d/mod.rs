@@ -1,4 +1,4 @@
-use crate::chart::{axes3d::Axes3dStyle, ChartContext};
+use crate::chart::{ChartContext, axes3d::Axes3dStyle};
 use crate::coord::{
     cartesian::Cartesian3d,
     ranged1d::{Ranged, ValueFormatter},

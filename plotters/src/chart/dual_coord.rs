@@ -169,14 +169,14 @@ impl<DB: DrawingBackend, CT1: ReverseCoordTranslate, CT2: ReverseCoordTranslate>
 }
 
 impl<
-        'a,
-        DB: DrawingBackend,
-        CT1: CoordTranslate,
-        XT,
-        YT,
-        SX: Ranged<ValueType = XT>,
-        SY: Ranged<ValueType = YT>,
-    > DualCoordChartContext<'a, DB, CT1, Cartesian2d<SX, SY>>
+    'a,
+    DB: DrawingBackend,
+    CT1: CoordTranslate,
+    XT,
+    YT,
+    SX: Ranged<ValueType = XT>,
+    SY: Ranged<ValueType = YT>,
+> DualCoordChartContext<'a, DB, CT1, Cartesian2d<SX, SY>>
 where
     SX: ValueFormatter<XT>,
     SY: ValueFormatter<YT>,

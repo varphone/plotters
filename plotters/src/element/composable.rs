@@ -1,7 +1,7 @@
 use super::*;
 use plotters_backend::DrawingBackend;
 use std::borrow::Borrow;
-use std::iter::{once, Once};
+use std::iter::{Once, once};
 use std::marker::PhantomData;
 use std::ops::Add;
 

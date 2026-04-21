@@ -17,4 +17,4 @@ mod nested;
 pub use nested::{BuildNestedCoord, NestedRange, NestedValue};
 
 mod partial_axis;
-pub use partial_axis::{make_partial_axis, IntoPartialAxis};
+pub use partial_axis::{IntoPartialAxis, make_partial_axis};

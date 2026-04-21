@@ -1,5 +1,5 @@
 use crate::element::Polygon;
-use crate::style::{colors::BLUE, Color, ShapeStyle};
+use crate::style::{Color, ShapeStyle, colors::BLUE};
 use std::marker::PhantomData;
 
 /// Any type that describe a surface orientation

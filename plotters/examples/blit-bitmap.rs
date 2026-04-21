@@ -1,6 +1,6 @@
 use plotters::prelude::*;
 
-use image::{imageops::FilterType, ImageFormat};
+use image::{ImageFormat, imageops::FilterType};
 
 use std::fs::File;
 use std::io::BufReader;

@@ -1,7 +1,7 @@
-use criterion::{criterion_group, Criterion};
+use criterion::{Criterion, criterion_group};
 use plotters::prelude::*;
 use plotters_backend::BackendStyle;
-use plotters_bitmap::{bitmap_pixel::BGRXPixel, BitMapBackend};
+use plotters_bitmap::{BitMapBackend, bitmap_pixel::BGRXPixel};
 
 const W: u32 = 1000;
 const H: u32 = 1000;

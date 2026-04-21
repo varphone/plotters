@@ -3,8 +3,8 @@ use std::marker::PhantomData;
 use super::ChartContext;
 use crate::coord::cartesian::Cartesian3d;
 use crate::coord::ranged1d::{BoldPoints, LightPoints, Ranged, ValueFormatter};
-use crate::style::colors::{BLACK, TRANSPARENT};
 use crate::style::Color;
+use crate::style::colors::{BLACK, TRANSPARENT};
 use crate::style::{AsRelative, ShapeStyle, SizeDesc, TextStyle};
 
 use super::Coord3D;

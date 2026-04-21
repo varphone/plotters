@@ -8,8 +8,8 @@ pub use datetime::{
 
 mod numeric;
 pub use numeric::{
-    RangedCoordf32, RangedCoordf64, RangedCoordi128, RangedCoordi32, RangedCoordi64,
-    RangedCoordisize, RangedCoordu128, RangedCoordu32, RangedCoordu64, RangedCoordusize,
+    RangedCoordf32, RangedCoordf64, RangedCoordi32, RangedCoordi64, RangedCoordi128,
+    RangedCoordisize, RangedCoordu32, RangedCoordu64, RangedCoordu128, RangedCoordusize,
 };
 
 mod slice;

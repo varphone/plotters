@@ -240,8 +240,8 @@ fn test_bitmap_blend_large() {
 #[cfg(test)]
 #[test]
 fn test_bitmap_bgrx_pixel_format() {
-    use crate::{bitmap_pixel::BGRXPixel, BitMapBackend};
-    use plotters::prelude::{Color, RGBColor, BLACK, BLUE, GREEN, RED, WHITE, YELLOW};
+    use crate::{BitMapBackend, bitmap_pixel::BGRXPixel};
+    use plotters::prelude::{BLACK, BLUE, Color, GREEN, RED, RGBColor, WHITE, YELLOW};
     let mut rgb_buffer = vec![0; 1000 * 1000 * 3];
     let mut bgrx_buffer = vec![0; 1000 * 1000 * 4];
 
@@ -310,8 +310,7 @@ fn test_bitmap_bgrx_pixel_format() {
     for x in 0..1000 {
         for y in 0..1000 {
             assert!(
-                (rgb_buffer[y * 3000 + x * 3] as i32
-                    - bgrx_buffer[y * 4000 + x * 4 + 2] as i32)
+                (rgb_buffer[y * 3000 + x * 3] as i32 - bgrx_buffer[y * 4000 + x * 4 + 2] as i32)
                     .abs()
                     <= 1
             );
@@ -322,8 +321,7 @@ fn test_bitmap_bgrx_pixel_format() {
                     <= 1
             );
             assert!(
-                (rgb_buffer[y * 3000 + x * 3 + 2] as i32
-                    - bgrx_buffer[y * 4000 + x * 4] as i32)
+                (rgb_buffer[y * 3000 + x * 3 + 2] as i32 - bgrx_buffer[y * 4000 + x * 4] as i32)
                     .abs()
                     <= 1
             );

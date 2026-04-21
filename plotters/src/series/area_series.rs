@@ -1,6 +1,6 @@
 use crate::element::{DynElement, IntoDynElement, PathElement, Polygon};
-use crate::style::colors::TRANSPARENT;
 use crate::style::ShapeStyle;
+use crate::style::colors::TRANSPARENT;
 use plotters_backend::DrawingBackend;
 
 /**

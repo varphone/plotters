@@ -68,7 +68,7 @@ mod style;
 mod text;
 
 pub use style::{BackendColor, BackendStyle};
-pub use text::{text_anchor, BackendTextStyle, FontFamily, FontStyle, FontTransform};
+pub use text::{BackendTextStyle, FontFamily, FontStyle, FontTransform, text_anchor};
 
 use text_anchor::{HPos, VPos};
 

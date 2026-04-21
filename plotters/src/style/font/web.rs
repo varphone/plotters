@@ -1,6 +1,6 @@
 use super::{FontData, FontFamily, FontStyle, LayoutBox};
 use wasm_bindgen::JsCast;
-use web_sys::{window, HtmlElement};
+use web_sys::{HtmlElement, window};
 
 #[derive(Debug, Clone)]
 pub enum FontError {

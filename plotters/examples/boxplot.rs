@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 use std::collections::HashMap;
 use std::env;
 use std::fs;
-use std::io::{self, prelude::*, BufReader};
+use std::io::{self, BufReader, prelude::*};
 
 fn read_data<BR: BufRead>(reader: BR) -> HashMap<(String, String), Vec<f64>> {
     let mut ds = HashMap::new();

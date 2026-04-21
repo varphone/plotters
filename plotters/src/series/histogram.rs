@@ -1,4 +1,4 @@
-use std::collections::{hash_map::IntoIter as HashMapIter, HashMap};
+use std::collections::{HashMap, hash_map::IntoIter as HashMapIter};
 use std::marker::PhantomData;
 use std::ops::AddAssign;
 
@@ -6,7 +6,7 @@ use crate::chart::ChartContext;
 use crate::coord::cartesian::Cartesian2d;
 use crate::coord::ranged1d::{DiscreteRanged, Ranged};
 use crate::element::Rectangle;
-use crate::style::{Color, ShapeStyle, GREEN};
+use crate::style::{Color, GREEN, ShapeStyle};
 use plotters_backend::DrawingBackend;
 
 pub trait HistogramType {}

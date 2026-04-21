@@ -176,11 +176,7 @@ pub struct LogCoord<V: LogScalable> {
 impl<V: LogScalable> LogCoord<V> {
     fn value_to_f64(&self, value: &V) -> f64 {
         let fv = value.as_f64() - self.zero_point;
-        if self.negative {
-            -fv
-        } else {
-            fv
-        }
+        if self.negative { -fv } else { fv }
     }
 
     fn f64_to_value(&self, fv: f64) -> V {

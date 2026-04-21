@@ -812,14 +812,14 @@ pub mod prelude {
 
     // Coordinates
     pub use crate::coord::{
+        CoordTranslate,
         cartesian::Cartesian2d,
         combinators::{
-            make_partial_axis, BindKeyPointMethod, BindKeyPoints, BuildNestedCoord, GroupBy,
-            IntoLinspace, IntoLogRange, IntoPartialAxis, Linspace, LogCoord, LogScalable,
-            NestedRange, NestedValue, ToGroupByRange,
+            BindKeyPointMethod, BindKeyPoints, BuildNestedCoord, GroupBy, IntoLinspace,
+            IntoLogRange, IntoPartialAxis, Linspace, LogCoord, LogScalable, NestedRange,
+            NestedValue, ToGroupByRange, make_partial_axis,
         },
         ranged1d::{DiscreteRanged, IntoSegmentedCoord, Ranged, SegmentValue},
-        CoordTranslate,
     };
 
     #[allow(deprecated)]
@@ -866,7 +866,7 @@ pub mod prelude {
 
     pub use crate::style::{
         AsRelative, Color, FontDesc, FontFamily, FontStyle, FontTransform, HSLColor, IntoFont,
-        IntoTextStyle, Palette, Palette100, Palette99, Palette9999, PaletteColor, RGBAColor,
+        IntoTextStyle, Palette, Palette99, Palette100, Palette9999, PaletteColor, RGBAColor,
         RGBColor, ShapeStyle, TextStyle,
     };
 
@@ -926,8 +926,8 @@ pub mod backend {
     #[cfg(feature = "bitmap_backend")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "bitmap_backend")))]
     pub use plotters_bitmap::{
-        bitmap_pixel::{BGRXPixel, PixelFormat, RGBPixel},
         BitMapBackend,
+        bitmap_pixel::{BGRXPixel, PixelFormat, RGBPixel},
     };
     #[cfg(feature = "svg_backend")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "svg_backend")))]

@@ -3,9 +3,9 @@ The SVG image drawing backend
 */
 
 use plotters_backend::{
-    text_anchor::{HPos, VPos},
     BackendColor, BackendCoord, BackendStyle, BackendTextStyle, DrawingBackend, DrawingErrorKind,
     FontStyle, FontTransform,
+    text_anchor::{HPos, VPos},
 };
 
 use std::fmt::Write as _;
@@ -590,8 +590,8 @@ impl<'a> DrawingBackend for SVGBackend<'a> {
         (w, h): (u32, u32),
         src: &[u8],
     ) -> Result<(), DrawingErrorKind<Self::ErrorType>> {
-        use image::codecs::png::PngEncoder;
         use image::ImageEncoder;
+        use image::codecs::png::PngEncoder;
 
         let mut data = vec![0; 0];
 
@@ -678,8 +678,8 @@ mod test {
     use super::*;
     use plotters::element::Circle;
     use plotters::prelude::{
-        ChartBuilder, Color, IntoDrawingArea, IntoFont, SeriesLabelPosition, TextStyle, BLACK,
-        BLUE, RED, WHITE,
+        BLACK, BLUE, ChartBuilder, Color, IntoDrawingArea, IntoFont, RED, SeriesLabelPosition,
+        TextStyle, WHITE,
     };
     use plotters::style::text_anchor::{HPos, Pos, VPos};
     use std::fs;

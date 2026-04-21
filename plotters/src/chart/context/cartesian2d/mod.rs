@@ -4,9 +4,9 @@ use plotters_backend::{BackendCoord, DrawingBackend};
 
 use crate::chart::{ChartContext, DualCoordChartContext, MeshStyle};
 use crate::coord::{
+    Shift,
     cartesian::Cartesian2d,
     ranged1d::{AsRangedCoord, Ranged, ValueFormatter},
-    Shift,
 };
 use crate::drawing::DrawingArea;
 

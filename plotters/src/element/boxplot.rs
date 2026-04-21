@@ -2,7 +2,7 @@ use std::marker::PhantomData;
 
 use crate::data::Quartiles;
 use crate::element::{Drawable, PointCollection};
-use crate::style::{Color, ShapeStyle, BLACK};
+use crate::style::{BLACK, Color, ShapeStyle};
 use plotters_backend::{BackendCoord, DrawingBackend, DrawingErrorKind};
 
 /// The boxplot orientation trait
@@ -266,10 +266,12 @@ mod test {
             .unwrap();
 
         let values = Quartiles::new(&[6]);
-        assert!(chart
-            .plotting_area()
-            .draw(&Boxplot::new_vertical(1, &values))
-            .is_ok());
+        assert!(
+            chart
+                .plotting_area()
+                .draw(&Boxplot::new_vertical(1, &values))
+                .is_ok()
+        );
     }
 
     #[test]
@@ -280,9 +282,11 @@ mod test {
             .unwrap();
 
         let values = Quartiles::new(&[6]);
-        assert!(chart
-            .plotting_area()
-            .draw(&Boxplot::new_horizontal(1, &values))
-            .is_ok());
+        assert!(
+            chart
+                .plotting_area()
+                .draw(&Boxplot::new_horizontal(1, &values))
+                .is_ok()
+        );
     }
 }

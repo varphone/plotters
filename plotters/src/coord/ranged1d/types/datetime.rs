@@ -34,10 +34,11 @@ pub trait TimeValue: Eq + Sized {
 
         // First, lets try the nanoseconds precision
         if let Some(total_ns) = total_span.num_nanoseconds()
-            && let Some(value_ns) = value_span.num_nanoseconds() {
-                return (f64::from(limit.1 - limit.0) * value_ns as f64 / total_ns as f64) as i32
-                    + limit.0;
-            }
+            && let Some(value_ns) = value_span.num_nanoseconds()
+        {
+            return (f64::from(limit.1 - limit.0) * value_ns as f64 / total_ns as f64) as i32
+                + limit.0;
+        }
 
         // Yes, converting them to floating point may lose precision, but this is Ok.
         // If it overflows, it means we have a time span nearly 300 years, we are safe to ignore the
@@ -671,26 +672,26 @@ where
         if let Some(total_ns) = total_span.num_nanoseconds()
             && let Some(actual_ns_per_point) =
                 compute_period_per_point(total_ns as u64, max_points, true)
-            {
-                let start_time_ns = u64::from(self.0.num_seconds_from_midnight()) * 1_000_000_000
-                    + u64::from(self.0.nanosecond());
+        {
+            let start_time_ns = u64::from(self.0.num_seconds_from_midnight()) * 1_000_000_000
+                + u64::from(self.0.nanosecond());
 
-                let mut start_time = DT::from_date(self.0.date_floor())
-                    + Duration::nanoseconds(if start_time_ns % actual_ns_per_point > 0 {
-                        start_time_ns + (actual_ns_per_point - start_time_ns % actual_ns_per_point)
-                    } else {
-                        start_time_ns
-                    } as i64);
+            let mut start_time = DT::from_date(self.0.date_floor())
+                + Duration::nanoseconds(if start_time_ns % actual_ns_per_point > 0 {
+                    start_time_ns + (actual_ns_per_point - start_time_ns % actual_ns_per_point)
+                } else {
+                    start_time_ns
+                } as i64);
 
-                let mut ret = vec![];
+            let mut ret = vec![];
 
-                while start_time < self.1 {
-                    ret.push(start_time.clone());
-                    start_time = start_time + Duration::nanoseconds(actual_ns_per_point as i64);
-                }
-
-                return ret;
+            while start_time < self.1 {
+                ret.push(start_time.clone());
+                start_time = start_time + Duration::nanoseconds(actual_ns_per_point as i64);
             }
+
+            return ret;
+        }
 
         // Otherwise, it actually behaves like a date
         let date_range = RangedDate(self.0.date_ceil(), self.1.date_floor());
@@ -764,27 +765,28 @@ impl Ranged for RangedDuration {
         let total_span = self.1 - self.0;
 
         if let Some(total_ns) = total_span.num_nanoseconds()
-            && let Some(period) = compute_period_per_point(total_ns as u64, max_points, false) {
-                let mut start_ns = self.0.num_nanoseconds().unwrap();
+            && let Some(period) = compute_period_per_point(total_ns as u64, max_points, false)
+        {
+            let mut start_ns = self.0.num_nanoseconds().unwrap();
 
-                if !(start_ns as u64).is_multiple_of(period) {
-                    if start_ns > 0 {
-                        start_ns += period as i64 - (start_ns % period as i64);
-                    } else {
-                        start_ns -= start_ns % period as i64;
-                    }
+            if !(start_ns as u64).is_multiple_of(period) {
+                if start_ns > 0 {
+                    start_ns += period as i64 - (start_ns % period as i64);
+                } else {
+                    start_ns -= start_ns % period as i64;
                 }
-
-                let mut current = Duration::nanoseconds(start_ns);
-                let mut ret = vec![];
-
-                while current < self.1 {
-                    ret.push(current);
-                    current += Duration::nanoseconds(period as i64);
-                }
-
-                return ret;
             }
+
+            let mut current = Duration::nanoseconds(start_ns);
+            let mut ret = vec![];
+
+            while current < self.1 {
+                ret.push(current);
+                current += Duration::nanoseconds(period as i64);
+            }
+
+            return ret;
+        }
 
         let begin_days = self.0.num_days();
         let end_days = self.1.num_days();

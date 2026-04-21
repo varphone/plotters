@@ -1,8 +1,8 @@
 use super::context::ChartContext;
 
+use crate::coord::Shift;
 use crate::coord::cartesian::{Cartesian2d, Cartesian3d};
 use crate::coord::ranged1d::AsRangedCoord;
-use crate::coord::Shift;
 
 use crate::drawing::{DrawingArea, DrawingAreaErrorKind};
 use crate::style::{IntoTextStyle, SizeDesc, TextStyle};
@@ -574,10 +574,12 @@ mod test {
             .build_cartesian_2d(0f32..10f32, (1e-6f32..1f32).log_scale())
             .unwrap();
 
-        let data = [(2f32, 1e-4f32),
+        let data = [
+            (2f32, 1e-4f32),
             (4f32, 1e-3f32),
             (6f32, 1e-2f32),
-            (8f32, 1e-1f32)];
+            (8f32, 1e-1f32),
+        ];
 
         chart
             .draw_series(

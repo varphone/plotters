@@ -79,9 +79,7 @@ impl Drop for FontExt {
 
 impl FontExt {
     fn new(font: Font) -> FontResult<Self> {
-        let handle = font
-            .handle()
-            .ok_or(FontError::FontHandleUnavailable)?;
+        let handle = font.handle().ok_or(FontError::FontHandleUnavailable)?;
         let face = match handle {
             Handle::Memory { bytes, font_index } => {
                 let face = ttf_parser::Face::parse(bytes.as_slice(), font_index)
@@ -95,16 +93,17 @@ impl FontExt {
 
     fn query_kerning_table(&self, prev: u32, next: u32) -> f32 {
         if let Some(face) = self.face.as_ref()
-            && let Some(kern) = face.tables().kern {
-                let kern = kern
-                    .subtables
-                    .into_iter()
-                    .filter(|st| st.horizontal && !st.variable)
-                    .filter_map(|st| st.glyphs_kerning(GlyphId(prev as u16), GlyphId(next as u16)))
-                    .next()
-                    .unwrap_or(0);
-                return kern as f32;
-            }
+            && let Some(kern) = face.tables().kern
+        {
+            let kern = kern
+                .subtables
+                .into_iter()
+                .filter(|st| st.horizontal && !st.variable)
+                .filter_map(|st| st.glyphs_kerning(GlyphId(prev as u16), GlyphId(next as u16)))
+                .next()
+                .unwrap_or(0);
+            return kern as f32;
+        }
         0.0
     }
 }

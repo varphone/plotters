@@ -4,15 +4,15 @@ use plotters_backend::DrawingBackend;
 
 use crate::chart::ChartContext;
 use crate::coord::{
+    Shift,
     cartesian::{Cartesian2d, MeshLine},
     ranged1d::{KeyPointHint, Ranged},
-    Shift,
 };
 use crate::drawing::{DrawingArea, DrawingAreaErrorKind};
 use crate::element::PathElement;
 use crate::style::{
-    text_anchor::{HPos, Pos, VPos},
     FontTransform, ShapeStyle, TextStyle,
+    text_anchor::{HPos, Pos, VPos},
 };
 
 impl<'a, DB: DrawingBackend, X: Ranged, Y: Ranged> ChartContext<'a, DB, Cartesian2d<X, Y>> {
@@ -235,23 +235,20 @@ impl<'a, DB: DrawingBackend, X: Ranged, Y: Ranged> ChartContext<'a, DB, Cartesia
             // Only draw outward tick marks here (tick_size > 0)
             // Inward tick marks are drawn separately in draw_mesh
             if tick_size > 0
-                && let Some(style) = axis_style {
-                    let xmax = tw as i32 - 1;
-                    let ymax = th as i32 - 1;
-                    let (kx0, ky0, kx1, ky1) = match orientation {
-                        (dx, dy) if dx > 0 && dy == 0 => (0, *p - y0, tick_size, *p - y0),
-                        (dx, dy) if dx < 0 && dy == 0 => {
-                            (xmax - tick_size, *p - y0, xmax, *p - y0)
-                        }
-                        (dx, dy) if dx == 0 && dy > 0 => (*p - x0, 0, *p - x0, tick_size),
-                        (dx, dy) if dx == 0 && dy < 0 => {
-                            (*p - x0, ymax - tick_size, *p - x0, ymax)
-                        }
-                        _ => panic!("Bug: Invalid orientation specification"),
-                    };
-                    let line = PathElement::new(vec![(kx0, ky0), (kx1, ky1)], *style);
-                    area.draw(&line)?;
-                }
+                && let Some(style) = axis_style
+            {
+                let xmax = tw as i32 - 1;
+                let ymax = th as i32 - 1;
+                let (kx0, ky0, kx1, ky1) = match orientation {
+                    (dx, dy) if dx > 0 && dy == 0 => (0, *p - y0, tick_size, *p - y0),
+                    (dx, dy) if dx < 0 && dy == 0 => (xmax - tick_size, *p - y0, xmax, *p - y0),
+                    (dx, dy) if dx == 0 && dy > 0 => (*p - x0, 0, *p - x0, tick_size),
+                    (dx, dy) if dx == 0 && dy < 0 => (*p - x0, ymax - tick_size, *p - x0, ymax),
+                    _ => panic!("Bug: Invalid orientation specification"),
+                };
+                let line = PathElement::new(vec![(kx0, ky0), (kx1, ky1)], *style);
+                area.draw(&line)?;
+            }
         }
 
         if let Some((text, style)) = axis_desc {
@@ -347,10 +344,7 @@ impl<'a, DB: DrawingBackend, X: Ranged, Y: Ranged> ChartContext<'a, DB, Cartesia
                 for (px, _) in &x_labels {
                     let x = *px - x0;
                     if x >= 0 && x < dw {
-                        let line = PathElement::new(
-                            vec![(x, 0), (x, abs_tick)],
-                            *axis_style,
-                        );
+                        let line = PathElement::new(vec![(x, 0), (x, abs_tick)], *axis_style);
                         plot_area.draw(&line)?;
                     }
                 }
@@ -379,10 +373,7 @@ impl<'a, DB: DrawingBackend, X: Ranged, Y: Ranged> ChartContext<'a, DB, Cartesia
                 for (py, _) in &y_labels {
                     let y = *py - y0;
                     if y >= 0 && y < dh {
-                        let line = PathElement::new(
-                            vec![(0, y), (abs_tick, y)],
-                            *axis_style,
-                        );
+                        let line = PathElement::new(vec![(0, y), (abs_tick, y)], *axis_style);
                         plot_area.draw(&line)?;
                     }
                 }
