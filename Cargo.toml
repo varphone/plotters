@@ -2,3 +2,16 @@
 members = ["plotters", "plotters-backend", "plotters-bitmap", "plotters-svg"]
 default-members = ["plotters"]
 resolver = "3"
+
+[workspace.package]
+version = "0.3.7"
+edition = "2024"
+license = "MIT"
+authors = ["Hao Hou <haohou302@gmail.com>"]
+rust-version = "1.92"
+
+[workspace.dependencies]
+plotters = { version = "0.3.7", path = "plotters", default-features = false }
+plotters-backend = { version = "0.3.7", path = "plotters-backend" }
+plotters-bitmap = { version = "0.3.7", path = "plotters-bitmap", default-features = false }
+plotters-svg = { version = "0.3.7", path = "plotters-svg" }
