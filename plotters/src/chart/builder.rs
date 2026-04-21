@@ -574,12 +574,10 @@ mod test {
             .build_cartesian_2d(0f32..10f32, (1e-6f32..1f32).log_scale())
             .unwrap();
 
-        let data = vec![
-            (2f32, 1e-4f32),
+        let data = [(2f32, 1e-4f32),
             (4f32, 1e-3f32),
             (6f32, 1e-2f32),
-            (8f32, 1e-1f32),
-        ];
+            (8f32, 1e-1f32)];
 
         chart
             .draw_series(

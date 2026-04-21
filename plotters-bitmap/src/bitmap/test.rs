@@ -45,7 +45,7 @@ fn test_bitmap_backend_fill_half() {
     for x in 0..10 {
         for y in 0..10 {
             assert_eq!(
-                buffer[(y * 10 + x) as usize * 3 + 0],
+                buffer[(y * 10 + x) as usize * 3],
                 if x < 5 { 255 } else { 0 }
             );
             assert_eq!(buffer[(y * 10 + x) as usize * 3 + 1], 0);
@@ -66,7 +66,7 @@ fn test_bitmap_backend_fill_half() {
     for x in 0..10 {
         for y in 0..10 {
             assert_eq!(
-                buffer[(y * 10 + x) as usize * 3 + 0],
+                buffer[(y * 10 + x) as usize * 3],
                 if y < 5 { 255 } else { 0 }
             );
             assert_eq!(buffer[(y * 10 + x) as usize * 3 + 1], 0);
@@ -100,7 +100,7 @@ fn test_bitmap_backend_blend() {
             } else {
                 (255, 255, 255)
             };
-            assert_eq!(buffer[(y * 10 + x) as usize * 3 + 0], r);
+            assert_eq!(buffer[(y * 10 + x) as usize * 3], r);
             assert_eq!(buffer[(y * 10 + x) as usize * 3 + 1], g);
             assert_eq!(buffer[(y * 10 + x) as usize * 3 + 2], b);
         }
@@ -124,7 +124,7 @@ fn test_bitmap_backend_split_and_fill() {
     for x in 0..10 {
         for y in 0..10 {
             let (r, g, b) = if y < 5 { (255, 0, 0) } else { (0, 255, 0) };
-            assert_eq!(buffer[(y * 10 + x) as usize * 3 + 0], r);
+            assert_eq!(buffer[(y * 10 + x) as usize * 3], r);
             assert_eq!(buffer[(y * 10 + x) as usize * 3 + 1], g);
             assert_eq!(buffer[(y * 10 + x) as usize * 3 + 2], b);
         }
@@ -150,7 +150,7 @@ fn test_draw_rect_out_of_range() {
 
     for x in 0..1000 {
         for y in 0..1000 {
-            assert_eq!(buffer[(y * 1000 + x) as usize * 3 + 0], 0);
+            assert_eq!(buffer[(y * 1000 + x) as usize * 3], 0);
             assert_eq!(buffer[(y * 1000 + x) as usize * 3 + 1], 0);
             assert_eq!(buffer[(y * 1000 + x) as usize * 3 + 2], 0);
         }
@@ -192,7 +192,7 @@ fn test_draw_line_out_of_range() {
     for x in 0..1000 {
         for y in 0..1000 {
             let expected_value = if x == y || x == 999 { 255 } else { 0 };
-            assert_eq!(buffer[(y * 1000 + x) as usize * 3 + 0], expected_value);
+            assert_eq!(buffer[(y * 1000 + x) as usize * 3], expected_value);
             assert_eq!(buffer[(y * 1000 + x) as usize * 3 + 1], expected_value);
             assert_eq!(buffer[(y * 1000 + x) as usize * 3 + 2], expected_value);
         }
@@ -229,7 +229,7 @@ fn test_bitmap_blend_large() {
                 } else {
                     (24, 24, 24)
                 };
-                assert_eq!(buffer[(y * 1000 + x) as usize * 3 + 0], expected_value.0);
+                assert_eq!(buffer[(y * 1000 + x) as usize * 3], expected_value.0);
                 assert_eq!(buffer[(y * 1000 + x) as usize * 3 + 1], expected_value.1);
                 assert_eq!(buffer[(y * 1000 + x) as usize * 3 + 2], expected_value.2);
             }
@@ -310,7 +310,7 @@ fn test_bitmap_bgrx_pixel_format() {
     for x in 0..1000 {
         for y in 0..1000 {
             assert!(
-                (rgb_buffer[y * 3000 + x * 3 + 0] as i32
+                (rgb_buffer[y * 3000 + x * 3] as i32
                     - bgrx_buffer[y * 4000 + x * 4 + 2] as i32)
                     .abs()
                     <= 1
@@ -323,7 +323,7 @@ fn test_bitmap_bgrx_pixel_format() {
             );
             assert!(
                 (rgb_buffer[y * 3000 + x * 3 + 2] as i32
-                    - bgrx_buffer[y * 4000 + x * 4 + 0] as i32)
+                    - bgrx_buffer[y * 4000 + x * 4] as i32)
                     .abs()
                     <= 1
             );
@@ -351,8 +351,7 @@ fn test_draw_simple_lines() {
 #[test]
 fn test_bitmap_blit() {
     let src_bitmap: Vec<u8> = (0..100)
-        .map(|y| (0..300).map(move |x| ((x * y) % 253) as u8))
-        .flatten()
+        .flat_map(|y| (0..300).map(move |x| ((x * y) % 253) as u8))
         .collect();
 
     use plotters::prelude::*;
@@ -366,10 +365,10 @@ fn test_bitmap_blit() {
 
     for y in 0..1000 {
         for x in 0..1000 {
-            if x >= 500 && x < 600 && y >= 500 && y < 600 {
+            if (500..600).contains(&x) && (500..600).contains(&y) {
                 let lx = x - 500;
                 let ly = y - 500;
-                assert_eq!(buffer[y * 3000 + x * 3 + 0] as usize, (ly * lx * 3) % 253);
+                assert_eq!(buffer[y * 3000 + x * 3] as usize, (ly * lx * 3) % 253);
                 assert_eq!(
                     buffer[y * 3000 + x * 3 + 1] as usize,
                     (ly * (lx * 3 + 1)) % 253
@@ -379,7 +378,7 @@ fn test_bitmap_blit() {
                     (ly * (lx * 3 + 2)) % 253
                 );
             } else {
-                assert_eq!(buffer[y * 3000 + x * 3 + 0], 0);
+                assert_eq!(buffer[y * 3000 + x * 3], 0);
                 assert_eq!(buffer[y * 3000 + x * 3 + 1], 0);
                 assert_eq!(buffer[y * 3000 + x * 3 + 2], 0);
             }
@@ -389,7 +388,7 @@ fn test_bitmap_blit() {
 
 #[cfg(all(not(target_arch = "wasm32"), feature = "image"))]
 #[cfg(test)]
-mod test {
+mod image_tests {
     use crate::BitMapBackend;
     use image::{ImageBuffer, Rgb};
     use plotters::prelude::*;
@@ -486,7 +485,7 @@ mod test {
                         let x = 150_i32 + (dx1 as i32 * 3 + dx2 as i32) * 150;
                         let y = 120 + dy as i32 * 150;
                         let draw = |x, y, text| {
-                            root.draw(&Circle::new((x, y), 3, &BLACK.mix(0.5))).unwrap();
+                            root.draw(&Circle::new((x, y), 3, BLACK.mix(0.5))).unwrap();
                             let style = TextStyle::from(("sans-serif", 20).into_font())
                                 .pos(Pos::new(*h_pos, *v_pos))
                                 .transform(trans.clone());
@@ -554,13 +553,13 @@ mod test {
                 .unwrap();
 
             chart
-                .draw_series(std::iter::once(Circle::new((5, 15), 5, &RED)))
+                .draw_series(std::iter::once(Circle::new((5, 15), 5, RED)))
                 .expect("Drawing error")
                 .label("Series 1")
                 .legend(|(x, y)| Circle::new((x, y), 3, RED.filled()));
 
             chart
-                .draw_series(std::iter::once(Circle::new((5, 15), 10, &BLUE)))
+                .draw_series(std::iter::once(Circle::new((5, 15), 10, BLUE)))
                 .expect("Drawing error")
                 .label("Series 2")
                 .legend(|(x, y)| Circle::new((x, y), 3, BLUE.filled()));
@@ -581,7 +580,7 @@ mod test {
             {
                 chart
                     .configure_series_labels()
-                    .border_style(&BLACK.mix(0.5))
+                    .border_style(BLACK.mix(0.5))
                     .position(pos)
                     .draw()
                     .expect("Drawing error");

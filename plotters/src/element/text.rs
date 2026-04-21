@@ -168,7 +168,7 @@ fn layout_multiline_text<'a, F: FnMut(&'a str)>(
 fn test_multi_layout() {
     use plotters_backend::{FontFamily, FontStyle};
 
-    let font = FontDesc::new(FontFamily::SansSerif, 20 as f64, FontStyle::Bold);
+    let font = FontDesc::new(FontFamily::SansSerif, 20_f64, FontStyle::Bold);
     let mut chunks = Vec::new();
 
     layout_multiline_text("öäabcde", 40, font, |txt| {
@@ -179,7 +179,7 @@ fn test_multi_layout() {
     assert_eq!(chunks.concat(), "öäabcde");
     assert!(chunks.iter().all(|chunk| !chunk.is_empty()));
 
-    let font = FontDesc::new(FontFamily::SansSerif, 20 as f64, FontStyle::Bold);
+    let font = FontDesc::new(FontFamily::SansSerif, 20_f64, FontStyle::Bold);
     layout_multiline_text("öä", 100, font, |txt| {
         // This does not divide the line, but still crashed in the previous implementation
         // of layout_multiline_text. So this test should be reliable

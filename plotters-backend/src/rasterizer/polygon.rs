@@ -177,8 +177,8 @@ pub fn fill_polygon<DB: DrawingBackend, S: BackendStyle>(
                     second = Some(edge.clone())
                 }
 
-                if let Some(a) = first.clone() {
-                    if let Some(b) = second.clone() {
+                if let Some(a) = first.clone()
+                    && let Some(b) = second.clone() {
                         if a.get_master_pos() == 0 && b.get_master_pos() != 0 {
                             first = Some(b);
                             second = None;
@@ -233,7 +233,6 @@ pub fn fill_polygon<DB: DrawingBackend, S: BackendStyle>(
                         first = None;
                         second = None;
                     }
-                }
             }
         }
     }

@@ -261,8 +261,8 @@ mod test {
         center.1 += 1;
         assert_eq!(center, (5, 6));
         radius += 1.0;
-        assert!(colors.get(0).is_none());
-        assert!(labels.first().is_none());
+        assert!(colors.is_empty());
+        assert!(labels.is_empty());
         assert_eq!(radius, 801.0);
     }
 }

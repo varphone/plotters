@@ -696,7 +696,7 @@ mod test {
         let file_name = format!("{}.svg", name);
         let file_path = Path::new(DST_DIR).join(file_name);
         println!("{:?} created", file_path);
-        fs::write(file_path, &content).unwrap();
+        fs::write(file_path, content).unwrap();
     }
 
     fn draw_mesh_with_custom_ticks(tick_size: i32, test_name: &str) {
@@ -806,7 +806,7 @@ mod test {
                         let x = 150_i32 + (dx1 as i32 * 3 + dx2 as i32) * 150;
                         let y = 120 + dy as i32 * 150;
                         let draw = |x, y, text| {
-                            root.draw(&Circle::new((x, y), 3, &BLACK.mix(0.5))).unwrap();
+                            root.draw(&Circle::new((x, y), 3, BLACK.mix(0.5))).unwrap();
                             let style = TextStyle::from(("sans-serif", 20).into_font())
                                 .pos(Pos::new(*h_pos, *v_pos))
                                 .transform(trans.clone());
@@ -878,13 +878,13 @@ mod test {
                 .unwrap();
 
             chart
-                .draw_series(std::iter::once(Circle::new((5, 15), 5u32, &RED)))
+                .draw_series(std::iter::once(Circle::new((5, 15), 5u32, RED)))
                 .expect("Drawing error")
                 .label("Series 1")
                 .legend(|(x, y)| Circle::new((x, y), 3u32, RED.filled()));
 
             chart
-                .draw_series(std::iter::once(Circle::new((5, 15), 10u32, &BLUE)))
+                .draw_series(std::iter::once(Circle::new((5, 15), 10u32, BLUE)))
                 .expect("Drawing error")
                 .label("Series 2")
                 .legend(|(x, y)| Circle::new((x, y), 3u32, BLUE.filled()));
@@ -905,7 +905,7 @@ mod test {
             {
                 chart
                     .configure_series_labels()
-                    .border_style(&BLACK.mix(0.5))
+                    .border_style(BLACK.mix(0.5))
                     .position(pos)
                     .draw()
                     .expect("Drawing error");

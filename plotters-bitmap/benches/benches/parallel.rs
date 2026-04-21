@@ -5,7 +5,7 @@ use plotters::prelude::*;
 use plotters_bitmap::BitMapBackend;
 use rayon::prelude::*;
 
-const SIZES: &'static [u32] = &[100, 400, 800, 1000, 2000];
+const SIZES: &[u32] = &[100, 400, 800, 1000, 2000];
 
 fn draw_plot(root: &DrawingArea<BitMapBackend, Shift>, pow: f64) {
     let mut chart = ChartBuilder::on(root)
@@ -24,11 +24,11 @@ fn draw_plot(root: &DrawingArea<BitMapBackend, Shift>, pow: f64) {
         ))
         .unwrap()
         .label(format!("y = x^{}", pow))
-        .legend(|(x, y)| PathElement::new(vec![(x, y), (x + 20, y)], &RED));
+        .legend(|(x, y)| PathElement::new(vec![(x, y), (x + 20, y)], RED));
     chart
         .configure_series_labels()
-        .background_style(&WHITE.mix(0.8))
-        .border_style(&BLACK)
+        .background_style(WHITE.mix(0.8))
+        .border_style(BLACK)
         .draw()
         .unwrap();
 }
@@ -58,7 +58,7 @@ fn draw_func_4x4(c: &mut Criterion) {
                 b.iter(|| {
                     let root = BitMapBackend::with_buffer(&mut buffer, (s, s)).into_drawing_area();
                     let areas = root.split_evenly((4, 4));
-                    areas.iter().for_each(|area| draw_plot(&area, 2.0));
+                    areas.iter().for_each(|area| draw_plot(area, 2.0));
                 })
             })
             .bench_with_input(BenchmarkId::new("blit", size), size, |b, &s| {
@@ -78,7 +78,7 @@ fn draw_func_4x4(c: &mut Criterion) {
 
                     areas
                         .into_iter()
-                        .zip(elements.into_iter())
+                        .zip(elements)
                         .for_each(|(a, e)| a.draw(&e).unwrap());
                 })
             })
@@ -108,7 +108,7 @@ fn draw_func_4x4(c: &mut Criterion) {
 
                             areas
                                 .into_iter()
-                                .zip(elements.into_iter())
+                                .zip(elements)
                                 .for_each(|(a, e)| a.draw(&e).unwrap())
                         });
                 })
@@ -139,7 +139,7 @@ fn draw_func_2x1(c: &mut Criterion) {
 
                     areas
                         .into_iter()
-                        .zip(elements.into_iter())
+                        .zip(elements)
                         .for_each(|(a, e)| a.draw(&e).unwrap());
                 })
             })

@@ -23,9 +23,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let (w, h) = chart.plotting_area().dim_in_pixel();
     let image = image::load(
         BufReader::new(
-            File::open("plotters-doc-data/cat.png").map_err(|e| {
+            File::open("plotters-doc-data/cat.png").inspect_err(|_| {
                 eprintln!("Unable to open file plotters-doc-data.png, please make sure you have clone this repo with --recursive");
-                e
             })?),
         ImageFormat::Png,
     )?

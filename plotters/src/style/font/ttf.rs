@@ -94,8 +94,8 @@ impl FontExt {
     }
 
     fn query_kerning_table(&self, prev: u32, next: u32) -> f32 {
-        if let Some(face) = self.face.as_ref() {
-            if let Some(kern) = face.tables().kern {
+        if let Some(face) = self.face.as_ref()
+            && let Some(kern) = face.tables().kern {
                 let kern = kern
                     .subtables
                     .into_iter()
@@ -105,7 +105,6 @@ impl FontExt {
                     .unwrap_or(0);
                 return kern as f32;
             }
-        }
         0.0
     }
 }

@@ -59,11 +59,10 @@ where
     /// - `value`: The current value
     /// - **returns**: The value piror to current value
     fn previous(&self, value: &Self::ValueType) -> Option<Self::ValueType> {
-        if let Some(idx) = self.index_of(value) {
-            if idx > 0 {
+        if let Some(idx) = self.index_of(value)
+            && idx > 0 {
                 return self.from_index(idx - 1);
             }
-        }
         None
     }
 
@@ -77,11 +76,10 @@ where
     /// - `value`: The current value
     /// - **returns**: The value next to current value
     fn next(&self, value: &Self::ValueType) -> Option<Self::ValueType> {
-        if let Some(idx) = self.index_of(value) {
-            if idx + 1 < self.size() {
+        if let Some(idx) = self.index_of(value)
+            && idx + 1 < self.size() {
                 return self.from_index(idx + 1);
             }
-        }
         None
     }
 }
@@ -147,15 +145,14 @@ impl<D: DiscreteRanged> Ranged for SegmentedCoord<D> {
             SegmentValue::Exact(coord) => self.0.map(coord, (limit.0, limit.1 - margin)),
             SegmentValue::CenterOf(coord) => {
                 let left = self.0.map(coord, (limit.0, limit.1 - margin));
-                if let Some(idx) = self.0.index_of(coord) {
-                    if idx + 1 < self.0.size() {
+                if let Some(idx) = self.0.index_of(coord)
+                    && idx + 1 < self.0.size() {
                         let right = self.0.map(
                             &self.0.from_index(idx + 1).unwrap(),
                             (limit.0, limit.1 - margin),
                         );
                         return (left + right) / 2;
                     }
-                }
                 left + margin / 2
             }
             SegmentValue::Last => limit.1,

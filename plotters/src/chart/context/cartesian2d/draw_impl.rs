@@ -185,7 +185,7 @@ impl<'a, DB: DrawingBackend, X: Ranged, Y: Ranged> ChartContext<'a, DB, Cartesia
         let right_align_width = (min_width * 2).min(max_width);
 
         /* Then we need to draw the tick mark and the label */
-        for ((p, t), w) in labels.iter().zip(label_width.into_iter()) {
+        for ((p, t), w) in labels.iter().zip(label_width) {
             /* Make sure we are actually in the visible range */
             let rp = if orientation.0 == 0 { *p - x0 } else { *p - y0 };
 
@@ -234,8 +234,8 @@ impl<'a, DB: DrawingBackend, X: Ranged, Y: Ranged> ChartContext<'a, DB, Cartesia
 
             // Only draw outward tick marks here (tick_size > 0)
             // Inward tick marks are drawn separately in draw_mesh
-            if tick_size > 0 {
-                if let Some(style) = axis_style {
+            if tick_size > 0
+                && let Some(style) = axis_style {
                     let xmax = tw as i32 - 1;
                     let ymax = th as i32 - 1;
                     let (kx0, ky0, kx1, ky1) = match orientation {
@@ -252,7 +252,6 @@ impl<'a, DB: DrawingBackend, X: Ranged, Y: Ranged> ChartContext<'a, DB, Cartesia
                     let line = PathElement::new(vec![(kx0, ky0), (kx1, ky1)], *style);
                     area.draw(&line)?;
                 }
-            }
         }
 
         if let Some((text, style)) = axis_desc {

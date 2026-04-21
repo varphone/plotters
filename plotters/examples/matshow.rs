@@ -27,8 +27,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let mut matrix = [[0; 15]; 15];
 
-    for i in 0..15 {
-        matrix[i][i] = i + 4;
+    for (i, row) in matrix.iter_mut().enumerate() {
+        row[i] = i + 4;
     }
 
     chart.draw_series(

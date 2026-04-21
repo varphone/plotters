@@ -33,12 +33,11 @@ pub trait TimeValue: Eq + Sized {
         let value_span = value.subtract(begin);
 
         // First, lets try the nanoseconds precision
-        if let Some(total_ns) = total_span.num_nanoseconds() {
-            if let Some(value_ns) = value_span.num_nanoseconds() {
+        if let Some(total_ns) = total_span.num_nanoseconds()
+            && let Some(value_ns) = value_span.num_nanoseconds() {
                 return (f64::from(limit.1 - limit.0) * value_ns as f64 / total_ns as f64) as i32
                     + limit.0;
             }
-        }
 
         // Yes, converting them to floating point may lose precision, but this is Ok.
         // If it overflows, it means we have a time span nearly 300 years, we are safe to ignore the
@@ -669,8 +668,8 @@ where
         let max_points = hint.max_num_points();
         let total_span = self.1.clone() - self.0.clone();
 
-        if let Some(total_ns) = total_span.num_nanoseconds() {
-            if let Some(actual_ns_per_point) =
+        if let Some(total_ns) = total_span.num_nanoseconds()
+            && let Some(actual_ns_per_point) =
                 compute_period_per_point(total_ns as u64, max_points, true)
             {
                 let start_time_ns = u64::from(self.0.num_seconds_from_midnight()) * 1_000_000_000
@@ -692,7 +691,6 @@ where
 
                 return ret;
             }
-        }
 
         // Otherwise, it actually behaves like a date
         let date_range = RangedDate(self.0.date_ceil(), self.1.date_floor());
@@ -765,8 +763,8 @@ impl Ranged for RangedDuration {
         let max_points = hint.max_num_points();
         let total_span = self.1 - self.0;
 
-        if let Some(total_ns) = total_span.num_nanoseconds() {
-            if let Some(period) = compute_period_per_point(total_ns as u64, max_points, false) {
+        if let Some(total_ns) = total_span.num_nanoseconds()
+            && let Some(period) = compute_period_per_point(total_ns as u64, max_points, false) {
                 let mut start_ns = self.0.num_nanoseconds().unwrap();
 
                 if !(start_ns as u64).is_multiple_of(period) {
@@ -787,7 +785,6 @@ impl Ranged for RangedDuration {
 
                 return ret;
             }
-        }
 
         let begin_days = self.0.num_days();
         let end_days = self.1.num_days();
