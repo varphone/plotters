@@ -1,3 +1,5 @@
+#![allow(missing_docs)]
+
 use crate::coord::Shift;
 use crate::drawing::area::IntoDrawingArea;
 use crate::drawing::DrawingArea;

@@ -259,6 +259,7 @@ mod test {
 
         // not ownership greedy
         center.1 += 1;
+        assert_eq!(center, (5, 6));
         radius += 1.0;
         assert!(colors.get(0).is_none());
         assert!(labels.first().is_none());

@@ -28,7 +28,7 @@ enum Target<'a> {
 impl Target<'_> {
     fn get_mut(&mut self) -> &mut String {
         match self {
-            Target::File(ref mut buf, _) => buf,
+            Target::File(buf, _) => buf,
             Target::Buffer(buf) => buf,
         }
     }

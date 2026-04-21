@@ -143,7 +143,7 @@ impl<'a> FontDesc<'a> {
     /// Thus the upper bound of the box is most likely be negative
     pub fn layout_box(&self, text: &str) -> FontResult<((i32, i32), (i32, i32))> {
         match &self.data {
-            Ok(ref font) => font.estimate_layout(self.size, text),
+            Ok(font) => font.estimate_layout(self.size, text),
             Err(e) => Err(e.clone()),
         }
     }
@@ -165,7 +165,7 @@ impl<'a> FontDesc<'a> {
         draw: DrawFunc,
     ) -> FontResult<Result<(), E>> {
         match &self.data {
-            Ok(ref font) => font.draw((x, y), self.size, text, draw),
+            Ok(font) => font.draw((x, y), self.size, text, draw),
             Err(e) => Err(e.clone()),
         }
     }

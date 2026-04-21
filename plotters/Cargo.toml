@@ -2,9 +2,9 @@
 name = "plotters"
 version = "0.3.7"
 authors = ["Hao Hou <haohou302@gmail.com>"]
-edition = "2018"
+edition = "2024"
 license = "MIT"
-msrv = "1.56"
+rust-version = "1.92"
 description = "A Rust drawing library focus on data plotting for both WASM and native applications"
 repository = "https://github.com/plotters-rs/plotters"
 homepage = "https://plotters-rs.github.io/"
@@ -128,9 +128,9 @@ serde_derive = "1.0.140"
 plotters = { path = ".", features = ["serialization"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
-rand = "0.9.2"
-rand_distr = "0.5.1"
-rand_xorshift = "0.4.0"
+rand = "0.10.1"
+rand_distr = "0.6.0"
+rand_xorshift = "0.5.0"
 
 [target.'cfg(all(target_arch = "wasm32", not(target_os = "wasi")))'.dev-dependencies]
 wasm-bindgen-test = "0.3.39"

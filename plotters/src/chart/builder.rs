@@ -327,7 +327,7 @@ impl<'a, 'b, DB: DrawingBackend> ChartBuilder<'a, 'b, DB> {
             );
         }
 
-        let (title_dx, title_dy) = if let Some((ref title, ref style)) = self.title {
+        let (title_dx, title_dy) = if let Some((title, style)) = &self.title {
             let (origin_dx, origin_dy) = drawing_area.get_base_pixel();
             drawing_area = drawing_area.titled(title, style.clone())?;
             let (current_dx, current_dy) = drawing_area.get_base_pixel();
@@ -470,7 +470,7 @@ impl<'a, 'b, DB: DrawingBackend> ChartBuilder<'a, 'b, DB> {
             );
         }
 
-        let (title_dx, title_dy) = if let Some((ref title, ref style)) = self.title {
+        let (title_dx, title_dy) = if let Some((title, style)) = &self.title {
             let (origin_dx, origin_dy) = drawing_area.get_base_pixel();
             drawing_area = drawing_area.titled(title, style.clone())?;
             let (current_dx, current_dy) = drawing_area.get_base_pixel();

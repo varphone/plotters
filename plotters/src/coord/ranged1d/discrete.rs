@@ -129,8 +129,8 @@ where
 {
     fn format(value: &SegmentValue<T>) -> String {
         match value {
-            SegmentValue::Exact(ref value) => D::format(value),
-            SegmentValue::CenterOf(ref value) => D::format(value),
+            SegmentValue::Exact(value) => D::format(value),
+            SegmentValue::CenterOf(value) => D::format(value),
             _ => "".to_string(),
         }
     }
